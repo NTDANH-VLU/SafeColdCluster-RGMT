@@ -6,7 +6,7 @@ A new or small store has too few customers to learn a reliable segmentation. RGM
 
 1. The target's controller chooses its own configuration on 30-day window-aligned features.
 2. The encoder starts from a 50/50 blend of fresh and donor weights.
-3. A validation-only gate accepts the transfer when the donor wins on at least four of five disjoint validation folds and the paired bootstrap 10th percentile of the gain is positive. Otherwise the local model is kept.
+3. A validation-only gate accepts the transfer when validation gain is positive, at least three folds are usable, the donor wins at least min(4, usable folds), and the paired bootstrap 10th percentile is positive. Otherwise the local model is kept.
 
 This repository contains the frozen implementation and selected research outputs. Private datasets and detailed Moon Lashes case outputs are excluded.
 
@@ -31,7 +31,7 @@ No transaction data are redistributed here.
 | Online Retail II | UCI Machine Learning Repository, doi:10.24432/C5CG6D | `python scripts/convert_online_retail_ii.py onlineretail2.rda ori_standard.csv` (countries become pseudo-stores) |
 | Moon Lashes | private appointment records of a beauty salon chain | available from the corresponding author on reasonable request, with the owner's permission; `scripts/convert_moon_lashes.py` pseudonymises client keys with a secret salt (HMAC) and keeps realised, real-origin appointments only. `--strict` drops status *New* for the sensitivity check |
 
-Run manifests (`manifest.json`) record the dataset statistics used for every run.
+New runs generate manifests with dataset statistics. Keep all raw inputs and generated private outputs outside Git.
 
 ## Reproduce
 
@@ -55,7 +55,7 @@ Analysis scripts:
 - `PROTOCOL_ROUND4.md`, `PROTOCOL_ROUND5.md`, `PROTOCOL_ROUND6.md`: decision rules written before each evaluation stage.
 - `selected_gate.txt`, `selected_round5.txt`, `holdout_round5_ids.json`: the outcomes of those rules and the holdout store IDs.
 - `RESULTS_ROUND5.md`, `RESULTS_FOUR_DATASETS.md`: result summaries.
-- `results/round4_development`, `results/round5`, `results/round6`: per-case outputs (`policy_by_case_seed.csv`, `candidate_trials.csv`, manifests) and analysis tables for each stage.
+- Public benchmark decision-level outputs and selected aggregate summaries are included under `docs/results/`. Full candidate archives are not included.
 - `results/submission_checks`: the robustness checks reported in Section 6.8 of the paper.
 - The full four-dataset case-level table is retained privately.
 - Aggregate results are provided in the result summaries.
@@ -70,7 +70,7 @@ RGMT reuses the representation and configuration components of Hybrid-RL: Nguyen
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper once published, together with this software release.
+See `CITATION.cff`. Please cite the paper once published, together with the immutable commit used for submission. A version tag is not yet created.
 
 ## License
 
