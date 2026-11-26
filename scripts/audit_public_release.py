@@ -1,0 +1,30 @@
+"""Check the release tree and recompute public benchmark metrics (no training)."""
+import csv, math, re, subprocess
+from pathlib import Path
+from collections import defaultdict
+ROOT=Path(__file__).resolve().parents[1]
+paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().strip("\0").split("\0")
+allowed_csv={"docs/results/public_benchmark_cases.csv","docs/results/submission_checks/common_case_summary.csv","docs/results/submission_checks/moon_strict/common_case_summary.csv","docs/results/submission_checks/paired_deployed_rgmt_minus_reference.csv","docs/results/submission_checks/temporal_dependence.csv"}
+patterns=[r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",r"gh[pousr]_[A-Za-z0-9]{30,}",r"github_pat_[A-Za-z0-9_]{30,}",r"AKIA[0-9A-Z]{16}",r"AIza[0-9A-Za-z_-]{35}"]
+for name in paths:
+    p=ROOT/name
+    assert not name.startswith(("data/","private/")),name
+    assert p.suffix.lower() not in {".xlsx",".xls",".pt",".pth",".zip",".rda",".parquet",".pkl"},name
+    if p.suffix==".csv": assert name in allowed_csv,name
+    if name.endswith("audit_public_release.py"): continue
+    text=p.read_text(encoding="utf-8")
+    for pattern in patterns: assert not re.search(pattern,text),f"Possible credential in {name}"
+with (ROOT/"docs/results/public_benchmark_cases.csv").open() as f:
+    rows=list(csv.DictReader(f))
+assert len(rows)==1896
+groups=defaultdict(list)
+for r in rows:
+    assert r["ds"] in {"Q","D","O"}
+    groups[(r["ds"],r["policy"])].append(r)
+for k,g in sorted(groups.items()):
+    gain=[float(r["gain"]) for r in g]
+    acc=[r for r in g if int(r["acc"])]
+    assert all(math.isfinite(v) for v in gain)
+    assert all(float(r["gain"])==0 for r in g if not int(r["acc"]))
+    print(k,len(g),"gain",round(sum(gain)/len(g),6),"accepted",len(acc),"material harm",sum(float(r["gain"])<-.02 for r in acc),"worst",min(gain))
+print("PASS: tracked-file checks and public benchmark arithmetic; not a full security audit or retraining.")
