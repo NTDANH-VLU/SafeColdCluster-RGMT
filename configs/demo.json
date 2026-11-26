@@ -1,0 +1,12 @@
+{
+  "dataset": "synthetic_only",
+  "target_store": "store_3",
+  "source_stores": ["store_1", "store_2"],
+  "k": 3,
+  "lookback_days": 90,
+  "train_days_from_origin": [328, 358, 388, 418],
+  "validation_offset_days": 30,
+  "test_offset_days": 60,
+  "seed": 42,
+  "note": "Illustrative config corresponding to the synthetic demonstration. Real-data adapters not yet validated."
+}

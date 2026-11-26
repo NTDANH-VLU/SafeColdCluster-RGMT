@@ -1,0 +1,77 @@
+# SafeColdCluster: Risk-Gated Memory Transfer (RGMT)
+
+Code and experiment outputs for the paper *Risk-Gated Transfer of Adaptive Clustering Memories for Customer Segmentation in New and Small Stores: Evidence from Four Retail and Service Datasets*.
+
+A new or small store has too few customers to learn a reliable segmentation. RGMT decides, for each target store, whether to reuse the clustering memory of a mature store or to train locally. A memory is the configuration chosen by a Hybrid-RL controller (number of clusters, latent size, clustering algorithm) together with the autoencoder weights. RGMT works in three steps:
+
+1. The target's controller chooses its own configuration on 30-day window-aligned features.
+2. The encoder starts from a 50/50 blend of fresh and donor weights.
+3. A validation-only gate accepts the transfer when the donor wins on at least four of five disjoint validation folds and the paired bootstrap 10th percentile of the gain is positive. Otherwise the local model is kept.
+
+This repository contains the frozen implementation and selected research outputs. Private datasets and detailed Moon Lashes case outputs are excluded.
+
+## Install
+
+Python 3.10 or later (results were produced with Python 3.13):
+
+```bash
+python -m pip install -e ".[dev]"
+pip install -r requirements-lock.txt   # optional: exact versions used
+pytest -q
+```
+
+## Data
+
+No transaction data are redistributed here.
+
+| Dataset | Source | Preparation |
+|---|---|---|
+| Quantium QVI | Quantium / Forage retail analytics virtual experience | read directly (`QVI_transaction_data.xlsx`) |
+| dunnhumby The Complete Journey | dunnhumby Source Files | read directly (`transaction_data.csv`) |
+| Online Retail II | UCI Machine Learning Repository, doi:10.24432/C5CG6D | `python scripts/convert_online_retail_ii.py onlineretail2.rda ori_standard.csv` (countries become pseudo-stores) |
+| Moon Lashes | private appointment records of a beauty salon chain | available from the corresponding author on reasonable request, with the owner's permission; `scripts/convert_moon_lashes.py` pseudonymises client keys with a secret salt (HMAC) and keeps realised, real-origin appointments only. `--strict` drops status *New* for the sensitivity check |
+
+Run manifests (`manifest.json`) record the dataset statistics used for every run.
+
+## Reproduce
+
+```bash
+QVI=/path/QVI_transaction_data.xlsx DH=/path/transaction_data.csv \
+ORI=/path/ori_standard.csv MOON=/path/moon_standard.csv \
+bash scripts/reproduce_paper.sh
+```
+
+Set only the variables for the datasets you have. Each dataset is run twice: the reference policy (original controller, full warm-start, same gate) and RGMT (`--partial-transfer --align-local-controller`).
+
+Analysis scripts:
+
+- `scripts/analyze_round4.py`: gate comparison and the preregistered gate-selection rule (Round 4).
+- `scripts/analyze_round5.py`: variant comparison and the store-disjoint holdout (Round 5).
+- `scripts/analyze_submission_checks.py`: common-case comparison, paired deployed Silhouette (RGMT minus reference), per-cutoff results, moving-block bootstrap and thinned cutoffs.
+- `scripts/plot_four_datasets.py PATH`: Figures 2 and 3 (requires authorised case-level results).
+
+## What is in `docs/`
+
+- `PROTOCOL_ROUND4.md`, `PROTOCOL_ROUND5.md`, `PROTOCOL_ROUND6.md`: decision rules written before each evaluation stage.
+- `selected_gate.txt`, `selected_round5.txt`, `holdout_round5_ids.json`: the outcomes of those rules and the holdout store IDs.
+- `RESULTS_ROUND5.md`, `RESULTS_FOUR_DATASETS.md`: result summaries.
+- `results/round4_development`, `results/round5`, `results/round6`: per-case outputs (`policy_by_case_seed.csv`, `candidate_trials.csv`, manifests) and analysis tables for each stage.
+- `results/submission_checks`: the robustness checks reported in Section 6.8 of the paper.
+- The full four-dataset case-level table is retained privately.
+- Aggregate results are provided in the result summaries.
+
+## Scope and limitations
+
+Silhouette and Davies–Bouldin measure geometric structure, not the correctness of segments. Harm rates are empirical, and the gate gives no finite-sample guarantee. Only one target (Moon Lashes Location 2) is a genuinely new branch. Fitted centroids and encoder weights can carry information about donor customers. This code is a transfer study, not a privacy-preserving federated system.
+
+## Related work by the authors
+
+RGMT reuses the representation and configuration components of Hybrid-RL: Nguyen, A. T. D., Vo, T., & Hoang, V. T. (2026). Hybrid-RL: An incremental deep clustering framework with reinforcement learning for adaptive customer segmentation. *Computers, Materials & Continua*, 88(2), 67. https://doi.org/10.32604/cmc.2026.082845
+
+## Citation
+
+See `CITATION.cff`. Please cite the paper once published, together with this software release.
+
+## License
+
+MIT (see `LICENSE`). The license covers the code and the derived result tables, not the third-party datasets.
