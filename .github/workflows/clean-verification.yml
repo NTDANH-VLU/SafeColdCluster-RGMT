@@ -1,0 +1,39 @@
+name: Clean verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install in clean environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -U pip
+          .venv/bin/python -m pip install -e ".[dev]"
+          .venv/bin/python -m pip check
+          .venv/bin/python -m pip freeze > /tmp/rgmt-environment.txt
+      - name: Full unit tests
+        run: .venv/bin/python -m pytest -q --junitxml=/tmp/rgmt-tests.xml
+      - name: Synthetic smoke test and archived benchmark audit
+        run: |
+          .venv/bin/python scripts/run_demo.py --output /tmp/rgmt-demo
+          .venv/bin/python scripts/audit_public_release.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: |
+            /tmp/rgmt-environment.txt
+            /tmp/rgmt-tests.xml
+            /tmp/rgmt-demo/
