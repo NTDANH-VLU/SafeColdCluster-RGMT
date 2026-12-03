@@ -1,0 +1,30 @@
+name: Prepare verified release draft
+on:
+  workflow_run:
+    workflows: ["Independent ORII retraining"]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  draft:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Require successful clean verification for the same commit
+        run: |
+          set -euo pipefail
+          result=$(gh api "repos/$GH_REPO/actions/runs?head_sha=$VERIFIED_SHA&per_page=100" --jq '[.workflow_runs[] | select(.name=="Clean verification" and .conclusion=="success")] | length')
+          test "$result" -gt 0
+      - name: Create draft release for author review
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Independent Online Retail II retraining and archived comparison passed, as did clean verification on the target commit. Other datasets have not been independently retrained by this workflow. No private Moon Lashes records are included. Author review of data rights, security and final manuscript consistency is required before publication."
