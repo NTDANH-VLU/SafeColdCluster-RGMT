@@ -1,32 +1,54 @@
 name: Prepare verified release draft
 on:
-  workflow_run:
-    workflows: ["Independent ORII retraining"]
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      benchmark_run:
+        description: Successful three-benchmark verification run ID
+        required: true
+        type: string
+      manuscript_sha:
+        description: SHA256 of the author-approved synchronized manuscript
+        required: true
+        type: string
+      author_confirmed:
+        description: Author has verified manuscript numbers, data rights, privacy and security
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
 jobs:
   draft:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository }}
-    runs-on: ubuntu-latest
+    if: ${{ inputs.author_confirmed && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+      BENCHMARK_RUN: ${{ inputs.benchmark_run }}
+      MANUSCRIPT_SHA: ${{ inputs.manuscript_sha }}
     steps:
-      - name: Require successful clean verification for the same commit
+      - name: Verify benchmark and clean CI provenance
         run: |
           set -euo pipefail
-          result=$(gh api "repos/$GH_REPO/actions/runs?head_sha=$VERIFIED_SHA&per_page=100" --jq '[.workflow_runs[] | select(.name=="Clean verification" and .conclusion=="success")] | length')
-          test "$result" -gt 0
-      - name: Create draft release for author review
+          [[ "$BENCHMARK_RUN" =~ ^[0-9]+$ ]]
+          [[ "$MANUSCRIPT_SHA" =~ ^[a-fA-F0-9]{64}$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$BENCHMARK_RUN" > run.json
+          jq -e --arg repo "$GH_REPO" '.name=="Three benchmark verification" and .path==".github/workflows/three-benchmark-verification.yml" and .conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo' run.json
+          sha=$(jq -r .head_sha run.json)
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$sha"
+          gh api "repos/$GH_REPO/actions/runs?head_sha=$sha&per_page=100" --jq '[.workflow_runs[] | select(.name=="Clean verification" and .conclusion=="success")] | length' | grep -Eq '^[1-9][0-9]*$'
+          echo "VERIFIED_SHA=$sha" >> "$GITHUB_ENV"
+      - name: Require all benchmark evidence
+        run: |
+          set -euo pipefail
+          gh run download "$BENCHMARK_RUN" --repo "$GH_REPO" -n three-benchmark-evidence -D evidence
+          jq -e '.passed==true and .datasets.Q.common_cases==252 and .datasets.D.common_cases==252 and .datasets.O.common_cases==126' evidence/verification.json
+      - name: Create draft only
         run: |
           set -euo pipefail
           if gh release view v1.0.0 --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "Release already exists; refusing to overwrite."
+            echo "Existing release: refusing to overwrite."
             exit 1
           fi
-          gh run download "${{ github.event.workflow_run.id }}" --repo "$GH_REPO" -n ori-repeatability-evidence -D evidence
-          test -n "$(find evidence -name repeatability_report.json -print -quit)"
-          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Two independent Online Retail II retraining replicas agreed within the declared numerical tolerance; clean verification passed on the target commit. Historical manuscript results may differ: inspect the workflow evidence and synchronize the manuscript before publishing. Other datasets have not been independently retrained here. No private Moon Lashes records are included. This draft is not a submission-ready certification. Author review of data rights and security is required."
+          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Three benchmark replica checks and clean verification passed. Benchmark run: $BENCHMARK_RUN. Author-approved manuscript SHA256: $MANUSCRIPT_SHA. Moon Lashes data are excluded; no independent Moon Lashes retraining is claimed. Draft for final author review." evidence/verification.json evidence/common_case_summary.csv evidence/paired_deployed_rgmt_minus_reference.csv evidence/temporal_dependence.csv evidence/secondary_outcomes.csv
