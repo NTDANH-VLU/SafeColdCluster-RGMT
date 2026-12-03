@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 ROOT=Path(__file__).resolve().parents[1]
 paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().strip("\0").split("\0")
-allowed_csv={"docs/results/public_benchmark_cases.csv","docs/results/submission_checks/common_case_summary.csv","docs/results/submission_checks/moon_strict/common_case_summary.csv","docs/results/submission_checks/paired_deployed_rgmt_minus_reference.csv","docs/results/submission_checks/temporal_dependence.csv"}
+allowed_csv={"docs/results/submission_checks/O_common_cases.csv","docs/results/public_benchmark_cases.csv","docs/results/submission_checks/common_case_summary.csv","docs/results/submission_checks/moon_strict/common_case_summary.csv","docs/results/submission_checks/paired_deployed_rgmt_minus_reference.csv","docs/results/submission_checks/temporal_dependence.csv"}
 patterns=[r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",r"gh[pousr]_[A-Za-z0-9]{30,}",r"github_pat_[A-Za-z0-9_]{30,}",r"AKIA[0-9A-Z]{16}",r"AIza[0-9A-Za-z_-]{35}"]
 for name in paths:
     p=ROOT/name
@@ -28,3 +28,15 @@ for k,g in sorted(groups.items()):
     assert all(float(r["gain"])==0 for r in g if not int(r["acc"]))
     print(k,len(g),"gain",round(sum(gain)/len(g),6),"accepted",len(acc),"material harm",sum(float(r["gain"])<-.02 for r in acc),"worst",min(gain))
 print("PASS: tracked-file checks and public benchmark arithmetic; not a full security audit or retraining.")
+
+# The manuscript uses the separately archived common-case analysis for ORII.
+with (ROOT/"docs/results/submission_checks/O_common_cases.csv").open() as f:
+    common=list(csv.DictReader(f))
+assert len(common)==378
+for policy in ("silhouette","reference","rgmt"):
+    g=[r for r in common if r["policy"]==policy]
+    assert len(g)==126
+    assert len({(r["cutoff"],r["target"],r["history_days"],r["seed"]) for r in g})==126
+    expected={"silhouette":0.10367091921799877,"reference":0.006426769662386974,"rgmt":0.00036024695038137754}[policy]
+    assert math.isclose(sum(float(r["gain"]) for r in g)/len(g),expected,abs_tol=1e-12)
+print("PASS: archived ORII common-case manuscript mean gains; provenance discrepancy remains documented.")
