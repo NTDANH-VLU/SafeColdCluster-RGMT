@@ -1,4 +1,6 @@
-# Results across four datasets (final evaluation sets)
+# Historical results across four datasets
+
+**For manuscript Table 4, use `results/submission_checks/common_case_summary.csv`.** This historical summary is retained for provenance; see `SUBMISSION_SYNC.md` for the unresolved ORII discrepancy.
 
 Quantium and dunnhumby: store-disjoint holdout (28 never-used stores, seeds
 48-50). Online Retail II: rank-3 country (France; Germany at one cutoff), 15
@@ -8,7 +10,7 @@ Material harm = accepted transfer losing > 0.02 test Silhouette vs local.
 
 | | Quantium | dunnhumby | Online Retail II | Moon Lashes |
 |---|---:|---:|---:|---:|
-| Cases / independent targets | 252 / 28 stores | 252 / 28 stores | 126 / 1 country | 90 / 1 store |
+| Cases / independent targets | 252 / 28 stores | 252 / 28 stores | 126 / 15 cutoffs (2 countries) | 90 / 1 store |
 | Median test customers | 102 | 31 | 19 | 144 |
 | Local test Silhouette | 0.437 | 0.246 | 0.239 | 0.472 |
 | Silhouette gate: gain / MH / worst | +0.046 / 4.6 % / -0.042 | +0.049 / 9.3 % / -0.151 | +0.105 / 10.8 % / -0.155 | +0.022 / 10.9 % / -0.106 |
@@ -24,7 +26,7 @@ spend skill +0.003 (p = 0.23). 397 of Location 2's 879 customers had also
 visited Location 1, which is one plausible reason transfer helps there.
 
 Findings
-1. Transfer from donor memories raises target clustering quality on all four
+1. Some transfer policies raise target clustering quality on all four
    datasets, including a genuinely new store (Moon Lashes Location 2).
 2. The frozen robustness gate lowers material harm on Quantium, dunnhumby and
    Online Retail II but not on Moon Lashes, and it almost never transfers
