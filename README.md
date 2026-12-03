@@ -1,11 +1,11 @@
 # SafeColdCluster: Risk-Gated Memory Transfer (RGMT)
 
-Code and experiment outputs for the paper *Risk-Gated Transfer of Adaptive Clustering Memories for Customer Segmentation in New and Small Stores: Evidence from Four Retail and Service Datasets*.
+Code and experiment outputs for the paper *Risk-gated transfer of clustering memories for customer segmentation in new and small stores*.
 
 A new or small store has too few customers to learn a reliable segmentation. RGMT decides, for each target store, whether to reuse the clustering memory of a mature store or to train locally. A memory is the configuration chosen by a Hybrid-RL controller (number of clusters, latent size, clustering algorithm) together with the autoencoder weights. RGMT works in three steps:
 
 1. The target's controller chooses its own configuration on 30-day window-aligned features.
-2. The encoder starts from a 50/50 blend of fresh and donor weights.
+2. Each transferred candidate uses the donor configuration and starts from a 50/50 blend of fresh and donor weights; the local candidate uses its own configuration and fresh weights.
 3. A validation-only gate accepts the transfer when validation gain is positive, at least three folds are usable, the donor wins at least min(4, usable folds), and the paired bootstrap 10th percentile is positive. Otherwise the local model is kept.
 
 This repository contains the frozen implementation and selected research outputs. Private datasets and detailed Moon Lashes case outputs are excluded.
@@ -29,7 +29,7 @@ No transaction data are redistributed here.
 | Quantium QVI | Quantium / Forage retail analytics virtual experience | read directly (`QVI_transaction_data.xlsx`) |
 | dunnhumby The Complete Journey | dunnhumby Source Files | read directly (`transaction_data.csv`) |
 | Online Retail II | UCI Machine Learning Repository, doi:10.24432/C5CG6D | `python scripts/convert_online_retail_ii.py onlineretail2.rda ori_standard.csv` (countries become pseudo-stores) |
-| Moon Lashes | private appointment records of a beauty salon chain | available from the corresponding author on reasonable request, with the owner's permission; `scripts/convert_moon_lashes.py` pseudonymises client keys with a secret salt (HMAC) and keeps realised, real-origin appointments only. `--strict` drops status *New* for the sensitivity check |
+| Moon Lashes | private appointment records of a beauty salon chain | access is subject to the data owner's permission; `scripts/convert_moon_lashes.py` pseudonymises client keys with a secret salt (HMAC) and retains eligible historical, positive-sales, real-origin appointment records (not necessarily confirmed completed services). `--strict` drops status *New* for the sensitivity check |
 
 New runs generate manifests with dataset statistics. Keep all raw inputs and generated private outputs outside Git.
 
@@ -48,7 +48,7 @@ Analysis scripts:
 - `scripts/analyze_round4.py`: gate comparison and the preregistered gate-selection rule (Round 4).
 - `scripts/analyze_round5.py`: variant comparison and the store-disjoint holdout (Round 5).
 - `scripts/analyze_submission_checks.py`: common-case comparison, paired deployed Silhouette (RGMT minus reference), per-cutoff results, moving-block bootstrap and thinned cutoffs.
-- `scripts/plot_four_datasets.py PATH`: Figures 2 and 3 (requires authorised case-level results).
+- `scripts/plot_four_datasets.py PATH`: legacy plots, not the final manuscript figure numbering (requires authorised case-level results).
 
 ## What is in `docs/`
 
@@ -56,9 +56,9 @@ Analysis scripts:
 - `selected_gate.txt`, `selected_round5.txt`, `holdout_round5_ids.json`: the outcomes of those rules and the holdout store IDs.
 - `RESULTS_ROUND5.md`, `RESULTS_FOUR_DATASETS.md`: result summaries.
 - Public benchmark decision-level outputs and selected aggregate summaries are included under `docs/results/`. Full candidate archives are not included.
-- `results/submission_checks`: the robustness checks reported in Section 6.8 of the paper.
+- `results/submission_checks`: the robustness checks reported in Section 6.5 of the paper.
 - The full four-dataset case-level table is retained privately.
-- Aggregate results are provided in the result summaries.
+- Aggregate results are provided in the result summaries. For the manuscript use `docs/results/submission_checks/common_case_summary.csv` and `docs/SUBMISSION_SYNC.md`. The latter documents an unresolved discrepancy in four Online Retail II baseline cases. The historical case archive is preserved without overwriting values.
 
 ## Scope and limitations
 
@@ -70,7 +70,7 @@ RGMT reuses the representation and configuration components of Hybrid-RL: Nguyen
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper once published, together with the immutable commit used for submission. A version tag is not yet created.
+See `CITATION.cff`. Please cite the paper once published, together with the immutable commit used for submission. A version tag has not yet been verified; the repository is private during preparation.
 
 ## License
 
