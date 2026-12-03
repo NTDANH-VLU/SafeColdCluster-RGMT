@@ -58,7 +58,7 @@ Analysis scripts:
 - Public benchmark decision-level outputs and selected aggregate summaries are included under `docs/results/`. Full candidate archives are not included.
 - `results/submission_checks`: the robustness checks reported in Section 6.5 of the paper.
 - The full four-dataset case-level table is retained privately.
-- Aggregate results are provided in the result summaries. For the manuscript use `docs/results/submission_checks/common_case_summary.csv` and `docs/SUBMISSION_SYNC.md`. The latter documents an unresolved discrepancy in four Online Retail II baseline cases. The historical case archive is preserved without overwriting values.
+- Aggregate results are provided in the result summaries. For the manuscript use `docs/results/submission_checks/common_case_summary.csv` and `docs/SUBMISSION_SYNC.md`. The latter documents the historical Online Retail II discrepancy and its adjudication by replaying the original trained candidates. Run `python scripts/audit_public_release.py` to verify the common-case decision table and statistics. This does not retrain models. The historical case archive is preserved without overwriting values.
 
 ## Scope and limitations
 
