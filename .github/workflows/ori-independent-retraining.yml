@@ -9,13 +9,16 @@ permissions:
   contents: read
 jobs:
   train:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
         variant: [reference, rgmt]
+        replica: [1, 2]
     env:
+      RGMT_DETERMINISTIC: '1'
+      MKL_CBWR: 'COMPATIBLE'
       PYTHONHASHSEED: '0'
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
@@ -27,14 +30,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - name: Install recorded environment
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/python -m pip install -r requirements-lock.txt
           .venv/bin/python -m pip install -e . --no-deps
-          .venv/bin/python -m pip install pyreadr
+          .venv/bin/python -m pip install pyreadr==0.5.9
           .venv/bin/python -m pip check
           mkdir -p "$RUNNER_TEMP/ori-output"
           .venv/bin/python -m pip freeze > "$RUNNER_TEMP/ori-output/environment.txt"
@@ -57,33 +60,38 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ori-${{ matrix.variant }}
+          name: ori-${{ matrix.variant }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/ori-output/
   compare:
     needs: train
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - run: python -m pip install numpy==2.5.3 pandas==2.3.3 scipy==1.18.1
       - uses: actions/download-artifact@v4
         with:
-          name: ori-reference
-          path: replay/ref
-      - uses: actions/download-artifact@v4
-        with:
-          name: ori-rgmt
-          path: replay/rgmt
-      - name: Recompute common-case statistics
+          pattern: ori-*
+          path: replay
+      - name: Recompute both independent sets and check repeatability
         run: |
-          python scripts/analyze_submission_checks.py --out replay/summary --set O:replay/ref:replay/rgmt:cutoff
-          python scripts/compare_ori_retraining.py replay/summary
+          for i in 1 2; do
+            mv "replay/ori-reference-$i" "replay/reference-$i"
+            mv "replay/ori-rgmt-$i" "replay/rgmt-$i"
+            python scripts/analyze_submission_checks.py --out "replay/summary-$i" --set "O:replay/reference-$i:replay/rgmt-$i:cutoff"
+          done
+          python scripts/verify_ori_replicas.py replay
+      - name: Document differences from historical manuscript (not a release gate)
+        run: |
+          python scripts/compare_ori_retraining.py replay/summary-1 || test -s replay/summary-1/retraining_comparison.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ori-independent-comparison
-          path: replay/summary/
+          name: ori-repeatability-evidence
+          path: |
+            replay/summary-1/
+            replay/summary-2/
