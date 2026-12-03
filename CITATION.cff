@@ -1,13 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "SafeColdCluster: Risk-Gated Memory Transfer (RGMT) for cross-store customer segmentation"
-version: 1.0.0
-date-released: 2026-11-26
 license: MIT
 repository-code: "https://github.com/NTDANH-VLU/SafeColdCluster-RGMT"
 authors:
   - family-names: Nguyen
-    given-names: Anh Thi Dy
+    given-names: Anh Thi Diem
     affiliation: Van Lang University
 keywords:
   - customer segmentation
