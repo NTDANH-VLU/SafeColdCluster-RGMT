@@ -27,4 +27,6 @@ jobs:
             echo "Release already exists; refusing to overwrite."
             exit 1
           fi
-          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Independent Online Retail II retraining and archived comparison passed, as did clean verification on the target commit. Other datasets have not been independently retrained by this workflow. No private Moon Lashes records are included. Author review of data rights, security and final manuscript consistency is required before publication."
+          gh run download "${{ github.event.workflow_run.id }}" --repo "$GH_REPO" -n ori-repeatability-evidence -D evidence
+          test -n "$(find evidence -name repeatability_report.json -print -quit)"
+          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Two independent Online Retail II retraining replicas agreed within the declared numerical tolerance; clean verification passed on the target commit. Historical manuscript results may differ: inspect the workflow evidence and synchronize the manuscript before publishing. Other datasets have not been independently retrained here. No private Moon Lashes records are included. This draft is not a submission-ready certification. Author review of data rights and security is required."
