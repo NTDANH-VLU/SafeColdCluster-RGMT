@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 ROOT=Path(__file__).resolve().parents[1]
 paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().strip("\0").split("\0")
-allowed_csv={"docs/results/submission_checks/O_common_cases.csv","docs/results/public_benchmark_cases.csv","docs/results/submission_checks/common_case_summary.csv","docs/results/submission_checks/moon_strict/common_case_summary.csv","docs/results/submission_checks/paired_deployed_rgmt_minus_reference.csv","docs/results/submission_checks/temporal_dependence.csv"}
+allowed_csv={"docs/results/ori_candidates/o6_ref/candidate_trials.csv","docs/results/ori_candidates/o6_sel/candidate_trials.csv","docs/results/submission_checks/O_common_cases.csv","docs/results/public_benchmark_cases.csv","docs/results/submission_checks/common_case_summary.csv","docs/results/submission_checks/moon_strict/common_case_summary.csv","docs/results/submission_checks/paired_deployed_rgmt_minus_reference.csv","docs/results/submission_checks/temporal_dependence.csv"}
 patterns=[r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",r"gh[pousr]_[A-Za-z0-9]{30,}",r"github_pat_[A-Za-z0-9_]{30,}",r"AKIA[0-9A-Z]{16}",r"AIza[0-9A-Za-z_-]{35}"]
 for name in paths:
     p=ROOT/name
@@ -39,4 +39,21 @@ for policy in ("silhouette","reference","rgmt"):
     assert len({(r["cutoff"],r["target"],r["history_days"],r["seed"]) for r in g})==126
     expected={"silhouette":0.10367091921799877,"reference":0.006426769662386974,"rgmt":0.00036024695038137754}[policy]
     assert math.isclose(sum(float(r["gain"]) for r in g)/len(g),expected,abs_tol=1e-12)
-print("PASS: archived ORII common-case manuscript mean gains; provenance discrepancy remains documented.")
+print("PASS: archived ORII common-case manuscript mean gains; historical archive discrepancy remains documented.")
+
+# Replay candidate selection from the frozen public candidate tables, rather
+# than accepting the published summary as its own source of truth.
+import sys
+sys.path.insert(0, str(ROOT/"scripts"))
+import pandas as pd
+from analyze_submission_checks import cases, summarize, KEY
+ref=pd.read_csv(ROOT/"docs/results/ori_candidates/o6_ref/candidate_trials.csv")
+sel=pd.read_csv(ROOT/"docs/results/ori_candidates/o6_sel/candidate_trials.csv")
+replayed=cases(ref,sel).sort_values(KEY+["policy"]).reset_index(drop=True)
+archived=pd.read_csv(ROOT/"docs/results/submission_checks/O_common_cases.csv").sort_values(KEY+["policy"]).reset_index(drop=True)
+pd.testing.assert_frame_equal(replayed[archived.columns],archived,check_exact=False,atol=1e-12,rtol=1e-12)
+summary=summarize(replayed,"cutoff").sort_values("policy").reset_index(drop=True)
+expected=pd.read_csv(ROOT/"docs/results/submission_checks/common_case_summary.csv")
+expected=expected[expected.dataset=="O"].sort_values("policy").reset_index(drop=True)
+pd.testing.assert_frame_equal(summary[expected.columns.drop("dataset")],expected.drop(columns="dataset"),check_exact=False,atol=1e-12,rtol=1e-12)
+print("PASS: all 378 ORII common-case decisions and manuscript statistics replayed from original trained candidates.")
