@@ -11,7 +11,7 @@ The frozen algorithm has not been changed. The manuscript's primary results (Tab
 | Online Retail II | 0.000 | 1% | 0% | 0.000 |
 | Moon Lashes | 0.016 | 39% | 5.7% | 0.030 |
 
-## Online Retail II provenance discrepancy
+## Online Retail II: authoritative candidate replay
 
 The original public case archive contains 132 RGMT cases and 126 cases for each reference policy. The archived submission common-case file, copied without modification from source commit 4348ded20aabf8fe23347accdd7fef872b9e2daf at docs/results/submission_checks/O_common_cases.csv, contains 126 per policy. All keys match the original archive, but four Silhouette-only gain values differ:
 
@@ -22,8 +22,8 @@ The original public case archive contains 132 RGMT cases and 126 cases for each 
 | 510 | 14 | 90 | 49 | 0.1488608250 | 0.0775658092 |
 | 540 | 14 | 90 | 49 | 0.1795841432 | 0.0736239382 |
 
-Mean gain is 0.1036709192 in the submission analysis (reported as 0.104). Both archives are retained; the cause of the four differences has not been established by independent retraining. Do not describe this as a resolved provenance audit. The RGMT and reference gains match on the common keys. The older four-dataset summary is historical, not the manuscript's authoritative table.
+The original candidate-level tables (1,008 reference rows and 2,244 RGMT rows) are preserved under `results/ori_candidates/`, copied from the same frozen source commit. Replaying validation-only selection on the common keys reproduced all 378 archived decisions' gains (absolute tolerance 1e-10), including the four differing baseline cases. Mean gain is 0.10367091921799877 (reported as 0.104). The authoritative analysis is therefore the candidate replay and its common-case summary, not the older policy-level archive. The historical archive is retained for provenance; the precise reason it differs is not established. This is result replay, not independent model retraining. The CI audit now also checks all replayed fields and the statistical summary.
 
 ## Verification and privacy
 
-GitHub Actions run 45760814782 succeeded for commit 356ad64ccd6422b1cf9c71da6fd5d26b9dbc782b (62 tests reported in the previous review). This is software verification and archived-result arithmetic, not independent retraining of four datasets. New documentation changes require their own CI check. No Moon Lashes input data, private case-level results or model weights are added. Repository visibility remains private until the owner approves release after reviewing privacy, data licenses and the outstanding discrepancy.
+GitHub Actions run 45760814782 succeeded for commit 356ad64ccd6422b1cf9c71da6fd5d26b9dbc782b (62 tests reported in the previous review). This is software verification and archived-result arithmetic, not independent retraining of four datasets. New documentation changes require their own CI check. No Moon Lashes input data, private case-level results or model weights are added. Repository visibility remains private until the owner approves release after reviewing privacy, data licenses and independent retraining status.
