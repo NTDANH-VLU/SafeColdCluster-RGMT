@@ -13,6 +13,7 @@ from collections import deque
 from dataclasses import dataclass
 from itertools import product
 import random
+import os
 from typing import Any
 
 import numpy as np
@@ -79,6 +80,8 @@ class PaperAE(nn.Module):
 def seed_all(seed:int):
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
     torch.set_num_threads(1)
+    if os.environ.get('RGMT_DETERMINISTIC') == '1':
+        torch.use_deterministic_algorithms(True)
 
 
 def fit_ae(x,d,seed,epochs=20,init_weights=None,batch_size=128):
