@@ -70,7 +70,9 @@ RGMT reuses the representation and configuration components of Hybrid-RL: Nguyen
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper once published, together with the immutable commit used for submission. A version tag has not yet been verified; the repository is private during preparation.
+## Citation
+
+See `CITATION.cff`. Please cite the paper once published, together with release v1.0.0 (tag `v1.0.0`, commit `1b06ebb`), which is the exact version used for the submitted manuscript.
 
 ## License
 
