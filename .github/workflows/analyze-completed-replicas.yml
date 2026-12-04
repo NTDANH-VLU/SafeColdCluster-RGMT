@@ -1,0 +1,29 @@
+name: Analyze completed benchmark replicas
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/analyze-completed-replicas.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install numpy==2.5.3 pandas==2.3.3 scipy==1.18.1
+      - name: Download existing completed training artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47141039587 --repo "$GITHUB_REPOSITORY" --pattern 'benchmark-*' --dir replay
+      - run: python scripts/report_completed_replicas.py replay evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: completed-replica-analysis
+          path: evidence/
+          retention-days: 30
