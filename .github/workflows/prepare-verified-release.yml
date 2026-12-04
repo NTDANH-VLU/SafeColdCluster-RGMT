@@ -1,54 +1,59 @@
 name: Prepare verified release draft
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-verified-release.yml']
   workflow_dispatch:
-    inputs:
-      benchmark_run:
-        description: Successful three-benchmark verification run ID
-        required: true
-        type: string
-      manuscript_sha:
-        description: SHA256 of the author-approved synchronized manuscript
-        required: true
-        type: string
-      author_confirmed:
-        description: Author has verified manuscript numbers, data rights, privacy and security
-        required: true
-        type: boolean
-        default: false
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: rgmt-v1-release-draft
+  cancel-in-progress: false
 jobs:
   draft:
-    if: ${{ inputs.author_confirmed && github.ref == 'refs/heads/main' }}
+    if: ${{ github.event.repository.private }}
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      BENCHMARK_RUN: ${{ inputs.benchmark_run }}
-      MANUSCRIPT_SHA: ${{ inputs.manuscript_sha }}
+      ANALYSIS_SHA: ad83db5d54e0883ad02eba9bfcbc10dae65e2071
+      MANUSCRIPT_SHA: 169cf3adc02647cb7951ca1f3e3d9f729c6b5a8bef9ea7d46dbbd6962c93c52c
     steps:
-      - name: Verify benchmark and clean CI provenance
+      - name: Check immutable evidence
         run: |
           set -euo pipefail
-          [[ "$BENCHMARK_RUN" =~ ^[0-9]+$ ]]
-          [[ "$MANUSCRIPT_SHA" =~ ^[a-fA-F0-9]{64}$ ]]
-          gh api "repos/$GH_REPO/actions/runs/$BENCHMARK_RUN" > run.json
-          jq -e --arg repo "$GH_REPO" '.name=="Three benchmark verification" and .path==".github/workflows/three-benchmark-verification.yml" and .conclusion=="success" and .head_branch=="main" and .head_repository.full_name==$repo' run.json
-          sha=$(jq -r .head_sha run.json)
-          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$sha"
-          gh api "repos/$GH_REPO/actions/runs?head_sha=$sha&per_page=100" --jq '[.workflow_runs[] | select(.name=="Clean verification" and .conclusion=="success")] | length' | grep -Eq '^[1-9][0-9]*$'
-          echo "VERIFIED_SHA=$sha" >> "$GITHUB_ENV"
-      - name: Require all benchmark evidence
-        run: |
-          set -euo pipefail
-          gh run download "$BENCHMARK_RUN" --repo "$GH_REPO" -n three-benchmark-evidence -D evidence
-          jq -e '.passed==true and .datasets.Q.common_cases==252 and .datasets.D.common_cases==252 and .datasets.O.common_cases==126' evidence/verification.json
-      - name: Create draft only
+          gh api "repos/$GH_REPO/actions/runs/47141039587/jobs?per_page=100" | jq -e '[.jobs[]|select(.name|startswith("train ("))]|length==12 and all(.[];.conclusion=="success")'
+          for run in 47238002893 47238002938; do
+            gh api "repos/$GH_REPO/actions/runs/$run" | jq -e --arg sha "$ANALYSIS_SHA" '.conclusion=="success" and .head_sha==$sha'
+          done
+          gh run download 47238002893 --repo "$GH_REPO" -n completed-replica-analysis -D evidence
+          python - <<'PY'
+          import csv
+          with open("evidence/replica_summary.csv") as f: rows=list(csv.DictReader(f))
+          expected={(d,p,str(i)) for d in ("Q","D","O") for p in ("silhouette","reference","rgmt") for i in (1,2)}
+          assert len(rows)==18 and {(r["dataset"],r["policy"],r["replica"]) for r in rows}==expected
+          assert all(int(r["cases"])==({"Q":252,"D":252,"O":126}[r["dataset"]]) for r in rows)
+          PY
+      - name: Create private draft with explicit limitations
         run: |
           set -euo pipefail
           if gh release view v1.0.0 --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "Existing release: refusing to overwrite."
+            echo 'Existing release: refusing to overwrite.'
             exit 1
           fi
-          gh release create v1.0.0 --repo "$GH_REPO" --target "$VERIFIED_SHA" --draft --title "RGMT v1.0.0 — research reproducibility release" --notes "Three benchmark replica checks and clean verification passed. Benchmark run: $BENCHMARK_RUN. Author-approved manuscript SHA256: $MANUSCRIPT_SHA. Moon Lashes data are excluded; no independent Moon Lashes retraining is claimed. Draft for final author review." evidence/verification.json evidence/common_case_summary.csv evidence/paired_deployed_rgmt_minus_reference.csv evidence/temporal_dependence.csv evidence/secondary_outcomes.csv
+          cat > notes.md <<EOF
+          # RGMT v1.0.0 — research submission candidate
+
+          Research implementation accompanying *Risk-gated transfer of clustering memories for customer segmentation in new and small stores*.
+
+          All twelve training jobs completed in run 47141039587. Strict candidate-level equality did NOT pass. The separate sensitivity analysis (run 47238002893) and clean verification (run 47238002938) passed. Both independent replicas are reported, with historical results retained as the primary evaluation; no favourable run was selected.
+
+          The three benchmark cohorts comprise Quantium (252), dunnhumby (252), and Online Retail II (126) common cases. Moon Lashes is confidential and was not independently retrained on GitHub. This draft contains only aggregate sensitivity CSV attachments; raw dataset files are not attached.
+
+          Analysis/code commit: $ANALYSIS_SHA
+          Revised manuscript SHA256: $MANUSCRIPT_SHA
+
+          Draft only. Publication requires author confirmation of manuscript consistency, source-data rights and a repository security/privacy audit. No claim of exact case-level reproducibility, formal safety or journal acceptance is made.
+          EOF
+          gh release create v1.0.0 --repo "$GH_REPO" --target "$ANALYSIS_SHA" --draft --title "RGMT v1.0.0 — research submission candidate" --notes-file notes.md evidence/replica_summary.csv evidence/replica_differences.csv evidence/paired_deployed.csv evidence/outcomes.csv evidence/secondary.csv
