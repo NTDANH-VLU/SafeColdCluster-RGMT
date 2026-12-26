@@ -1,6 +1,6 @@
 # SafeColdCluster: Risk-Gated Memory Transfer (RGMT)
 
-Code and experiment outputs for the paper *Risk-gated transfer of clustering memories for customer segmentation in new and small stores*.
+Code and experiment outputs for the paper *Risk-gated unsupervised transfer of clustering memories for data-scarce customer segmentation*.
 
 A new or small store has too few customers to learn a reliable segmentation. RGMT decides, for each target store, whether to reuse the clustering memory of a mature store or to train locally. A memory is the configuration chosen by a Hybrid-RL controller (number of clusters, latent size, clustering algorithm) together with the autoencoder weights. RGMT works in three steps:
 
@@ -48,6 +48,8 @@ Analysis scripts:
 - `scripts/analyze_round4.py`: gate comparison and the preregistered gate-selection rule (Round 4).
 - `scripts/analyze_round5.py`: variant comparison and the store-disjoint holdout (Round 5).
 - `scripts/analyze_submission_checks.py`: common-case comparison, paired deployed Silhouette (RGMT minus reference), per-cutoff results, moving-block bootstrap and thinned cutoffs.
+- `scripts/report_completed_replicas.py docs/results/retraining OUT`: summary of the two additional retraining runs (Section 6.7 of the paper).
+- `scripts/analyze_stable_bootstrap.py`: post-hoc stable + bootstrap gate on the archived runs (Tables 8 and 9). No training.
 - `scripts/plot_four_datasets.py PATH`: legacy plots, not the final manuscript figure numbering (requires authorised case-level results).
 
 ## What is in `docs/`
@@ -55,7 +57,8 @@ Analysis scripts:
 - `PROTOCOL_ROUND4.md`, `PROTOCOL_ROUND5.md`, `PROTOCOL_ROUND6.md`: decision rules written before each evaluation stage.
 - `selected_gate.txt`, `selected_round5.txt`, `holdout_round5_ids.json`: the outcomes of those rules and the holdout store IDs.
 - `RESULTS_ROUND5.md`, `RESULTS_FOUR_DATASETS.md`: result summaries.
-- Public benchmark decision-level outputs and selected aggregate summaries are included under `docs/results/`. Full candidate archives are not included.
+- Public benchmark decision-level outputs and selected aggregate summaries are included under `docs/results/`. Candidate tables are included for the original Online Retail II evaluation and for both retraining runs of the three public benchmarks. The original Quantium and dunnhumby candidate tables are not available.
+- `results/retraining` and `RESULTS_RETRAINING.md`: the two additional full retraining runs.
 - `results/submission_checks`: the robustness checks reported in Section 6.5 of the paper.
 - The full four-dataset case-level table is retained privately.
 - Aggregate results are provided in the result summaries. For the manuscript use `docs/results/submission_checks/common_case_summary.csv` and `docs/SUBMISSION_SYNC.md`. The latter documents the historical Online Retail II discrepancy and its adjudication by replaying the original trained candidates. Run `python scripts/audit_public_release.py` to verify the common-case decision table and statistics. This does not retrain models. The historical case archive is preserved without overwriting values.
@@ -70,9 +73,7 @@ RGMT reuses the representation and configuration components of Hybrid-RL: Nguyen
 
 ## Citation
 
-## Citation
-
-See `CITATION.cff`. Please cite the paper once published, together with release v1.0.0 (tag `v1.0.0`, commit `1b06ebb`), which is the exact version used for the submitted manuscript.
+See `CITATION.cff`. Please cite the paper once published, together with release v1.0.0 (tag `v1.0.0`, commit `1b06ebb`), which contains the frozen method and the original evaluation. The archived retraining outputs and the stable + bootstrap script were added after that release and do not change the method.
 
 ## License
 

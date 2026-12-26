@@ -1,6 +1,6 @@
 # Manuscript alignment — 2026-12-03
 
-Manuscript: Risk-gated transfer of clustering memories for customer segmentation in new and small stores.
+Manuscript: Risk-gated unsupervised transfer of clustering memories for data-scarce customer segmentation.
 
 The frozen algorithm has not been changed. The manuscript's primary results (Table 4) use `results/submission_checks/common_case_summary.csv`. Quantium and dunnhumby each have 252 cases across 28 held-out stores; Online Retail II has 126 matched cases over 15 cutoffs (France predominantly, Germany at one cutoff); Moon Lashes has 90 cases over 11 cutoffs at one private branch. Material harm is conditional on acceptance; worst loss in the manuscript is a nonnegative magnitude.
 
@@ -27,3 +27,7 @@ The original candidate-level tables (1,008 reference rows and 2,244 RGMT rows) a
 ## Verification and privacy
 
 GitHub Actions run 45760814782 succeeded for commit 356ad64ccd6422b1cf9c71da6fd5d26b9dbc782b (62 tests reported in the previous review). This is software verification and archived-result arithmetic, not independent retraining of four datasets. New documentation changes require their own CI check. No Moon Lashes input data, private case-level results or model weights are added. Repository visibility remains private until the owner approves release after reviewing privacy, data licenses and independent retraining status.
+
+## Update 2026-12-25: cause of the four Online Retail II differences
+
+The four differing Silhouette-only gains are ties. In each case two donors have the same highest validation Silhouette. `analyze_round4.py` keeps the donor that appears first in the file; `analyze_submission_checks.py` orders tied donors by method name. Replaying the same candidate table with each rule gives mean gains of 0.10544 and 0.10367. Acceptance, material harm and worst loss are identical under both rules. The manuscript uses the method-name rule throughout, including for the stable + bootstrap gate, whose Online Retail II gain is therefore 0.0736 rather than 0.0734.
