@@ -8,6 +8,7 @@ allowed_csv={"docs/results/ori_candidates/o6_ref/candidate_trials.csv","docs/res
 RETRAIN="docs/results/retraining/"
 SUMMARIES=("all_cases","outcomes","paired_deployed","replica_differences","replica_summary","secondary")
 allowed_csv|={f"{RETRAIN}benchmark-{d}-{v}-{i}/candidate_trials.csv" for d in "QDO" for v in ("reference","rgmt") for i in (1,2)}
+allowed_csv|={"paper_results/paper_values.csv","paper_results/table6_revisit_tests.csv"}
 allowed_csv|={f"{RETRAIN}summary/{n}.csv" for n in SUMMARIES+("stable_bootstrap",)}
 patterns=[r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",r"gh[pousr]_[A-Za-z0-9]{30,}",r"github_pat_[A-Za-z0-9_]{30,}",r"AKIA[0-9A-Z]{16}",r"AIza[0-9A-Za-z_-]{35}"]
 for name in paths:
