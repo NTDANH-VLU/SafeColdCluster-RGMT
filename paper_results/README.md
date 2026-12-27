@@ -27,6 +27,21 @@ Run it from the repository root with Python 3.9 or later. No other package is ne
 - Tables 5 and 6: [public_benchmark_cases.csv](../docs/results/public_benchmark_cases.csv). The Wilcoxon p-values in [table6_revisit_tests.csv](table6_revisit_tests.csv) were computed from store means in that file.
 - Table 8: [replica_summary.csv](../docs/results/retraining/summary/replica_summary.csv).
 
+## Moon Lashes rerun
+
+The archived code was rerun on the confidential Moon Lashes data on 28 December 2026 with a new pseudonymisation salt. It covers the same number of cases (90) and cutoffs (11). The results are close to the paper but not identical, so the script does not count them as a source.
+
+| RGMT quantity | Paper | Rerun |
+|---|---|---|
+| Gain in test Silhouette | 0.016 | 0.015 |
+| Transfers used | 39% | 34% |
+| Clearly better / clearly worse | 29% / 2.2% | 27% / 2.2% |
+| Revisit skill, local to RGMT | 0.060 to 0.068 | 0.060 to 0.067 |
+| Revisit skill change | +0.008 (p = 0.006) | +0.007 (p = 0.020) |
+| Spend skill change | +0.003 | +0.003 |
+| Largest share, local to RGMT | 0.496 to 0.507 | 0.497 to 0.503 |
+| Davies-Bouldin, local to RGMT | 1.007 to 0.967 | 1.005 to 0.966 |
+
 ## Known gaps
 
 - Moon Lashes values in Tables 5, 6 and 7 without a public aggregate file are marked NO SOURCE. The underlying cases are confidential.
