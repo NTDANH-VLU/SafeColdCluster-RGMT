@@ -10,6 +10,14 @@ A new or small store has too few customers to learn a reliable segmentation. RGM
 
 This repository contains the frozen implementation and selected research outputs. Private datasets and detailed Moon Lashes case outputs are excluded.
 
+## Check the paper results
+
+```bash
+python paper_results/verify_tables.py
+```
+
+This compares the numbers in the paper with saved results and lists every value that differs or has no source. See [paper_results](paper_results/README.md).
+
 ## Install
 
 Python 3.10 or later (results were produced with Python 3.13):

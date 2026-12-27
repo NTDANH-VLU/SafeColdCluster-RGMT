@@ -1,0 +1,314 @@
+table,item,metric,paper,source,expected
+Table 4,"Quantium, Silhouette-only gate",Gain,0.046,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|gain,MATCH
+Table 4,"Quantium, Silhouette-only gate",CI low,0.033,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|ci_low,MATCH
+Table 4,"Quantium, Silhouette-only gate",CI high,0.062,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|ci_high,MATCH
+Table 4,"Quantium, Silhouette-only gate",Accepted (%),78,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|acceptance|percent,MATCH
+Table 4,"Quantium, Silhouette-only gate",Material harm (%),4.6,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|material|percent,MATCH
+Table 4,"Quantium, Silhouette-only gate",Worst loss,0.042,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=silhouette|worst|negative,MATCH
+Table 4,"Quantium, Full warm-start + gate",Gain,0.035,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|gain,MATCH
+Table 4,"Quantium, Full warm-start + gate",CI low,0.021,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|ci_low,MATCH
+Table 4,"Quantium, Full warm-start + gate",CI high,0.052,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|ci_high,MATCH
+Table 4,"Quantium, Full warm-start + gate",Accepted (%),38,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|acceptance|percent,MATCH
+Table 4,"Quantium, Full warm-start + gate",Material harm (%),1.0,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|material|percent,MATCH
+Table 4,"Quantium, Full warm-start + gate",Worst loss,0.040,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=reference|worst|negative,MATCH
+Table 4,"Quantium, RGMT",Gain,0.026,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|gain,MATCH
+Table 4,"Quantium, RGMT",CI low,0.013,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|ci_low,MATCH
+Table 4,"Quantium, RGMT",CI high,0.041,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|ci_high,MATCH
+Table 4,"Quantium, RGMT",Accepted (%),27,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|acceptance|percent,MATCH
+Table 4,"Quantium, RGMT",Material harm (%),1.5,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|material|percent,MATCH
+Table 4,"Quantium, RGMT",Worst loss,0.028,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=Q;policy=rgmt|worst|negative,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",Gain,0.049,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|gain,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",CI low,0.036,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|ci_low,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",CI high,0.064,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|ci_high,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",Accepted (%),81,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|acceptance|percent,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",Material harm (%),9.3,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|material|percent,MATCH
+Table 4,"dunnhumby, Silhouette-only gate",Worst loss,0.151,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=silhouette|worst|negative,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",Gain,0.015,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|gain,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",CI low,0.007,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|ci_low,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",CI high,0.025,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|ci_high,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",Accepted (%),22,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|acceptance|percent,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",Material harm (%),5.5,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|material|percent,MATCH
+Table 4,"dunnhumby, Full warm-start + gate",Worst loss,0.151,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=reference|worst|negative,MATCH
+Table 4,"dunnhumby, RGMT",Gain,0.015,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|gain,MATCH
+Table 4,"dunnhumby, RGMT",CI low,0.008,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|ci_low,MATCH
+Table 4,"dunnhumby, RGMT",CI high,0.023,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|ci_high,MATCH
+Table 4,"dunnhumby, RGMT",Accepted (%),18,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|acceptance|percent,MATCH
+Table 4,"dunnhumby, RGMT",Material harm (%),2.2,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|material|percent,MATCH
+Table 4,"dunnhumby, RGMT",Worst loss,0.022,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=D;policy=rgmt|worst|negative,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",Gain,0.104,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|gain,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",CI low,0.077,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|ci_low,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",CI high,0.131,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|ci_high,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",Accepted (%),81,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|acceptance|percent,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",Material harm (%),10.8,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|material|percent,MATCH
+Table 4,"Online Retail II, Silhouette-only gate",Worst loss,0.155,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=silhouette|worst|negative,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",Gain,0.006,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|gain,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",CI low,0.000,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|ci_low,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",CI high,0.020,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|ci_high,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",Accepted (%),2,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|acceptance|percent,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",Material harm (%),0,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|material|percent,MATCH
+Table 4,"Online Retail II, Full warm-start + gate",Worst loss,0.000,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=reference|worst|negative,MATCH
+Table 4,"Online Retail II, RGMT",Gain,0.000,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|gain,MATCH
+Table 4,"Online Retail II, RGMT",CI low,0.000,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|ci_low,MATCH
+Table 4,"Online Retail II, RGMT",CI high,0.001,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|ci_high,MATCH
+Table 4,"Online Retail II, RGMT",Accepted (%),1,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|acceptance|percent,MATCH
+Table 4,"Online Retail II, RGMT",Material harm (%),0,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|material|percent,MATCH
+Table 4,"Online Retail II, RGMT",Worst loss,0.000,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=O;policy=rgmt|worst|negative,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",Gain,0.021,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|gain,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",CI low,0.009,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|ci_low,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",CI high,0.034,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|ci_high,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",Accepted (%),71,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|acceptance|percent,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",Material harm (%),10.9,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|material|percent,MATCH
+Table 4,"Moon Lashes, Silhouette-only gate",Worst loss,0.106,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|worst|negative,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",Gain,0.014,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|gain,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",CI low,0.005,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|ci_low,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",CI high,0.022,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|ci_high,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",Accepted (%),34,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|acceptance|percent,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",Material harm (%),9.7,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|material|percent,MATCH
+Table 4,"Moon Lashes, Full warm-start + gate",Worst loss,0.091,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=reference|worst|negative,MATCH
+Table 4,"Moon Lashes, RGMT",Gain,0.016,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|gain,MATCH
+Table 4,"Moon Lashes, RGMT",CI low,0.009,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|ci_low,MATCH
+Table 4,"Moon Lashes, RGMT",CI high,0.024,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|ci_high,MATCH
+Table 4,"Moon Lashes, RGMT",Accepted (%),39,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|acceptance|percent,MATCH
+Table 4,"Moon Lashes, RGMT",Material harm (%),5.7,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|material|percent,MATCH
+Table 4,"Moon Lashes, RGMT",Worst loss,0.030,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|worst|negative,MATCH
+Table 5,"Quantium, Silhouette-only gate",Transfers used,78,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=silhouette|acc|percent above 0.5,MATCH
+Table 5,"Quantium, Silhouette-only gate",Clearly better,53,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=silhouette|gain|percent above 0.02,MATCH
+Table 5,"Quantium, Silhouette-only gate",Clearly worse,3.6,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=silhouette|gain|percent below -0.02,MATCH
+Table 5,"Quantium, RGMT",Transfers used,27,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|acc|percent above 0.5,MATCH
+Table 5,"Quantium, RGMT",Clearly better,20,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|gain|percent above 0.02,MATCH
+Table 5,"Quantium, RGMT",Clearly worse,0.4,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|gain|percent below -0.02,MATCH
+Table 5,"dunnhumby, Silhouette-only gate",Transfers used,81,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=silhouette|acc|percent above 0.5,MATCH
+Table 5,"dunnhumby, Silhouette-only gate",Clearly better,56,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=silhouette|gain|percent above 0.02,MATCH
+Table 5,"dunnhumby, Silhouette-only gate",Clearly worse,7.5,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=silhouette|gain|percent below -0.02,MATCH
+Table 5,"dunnhumby, RGMT",Transfers used,18,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|acc|percent above 0.5,MATCH
+Table 5,"dunnhumby, RGMT",Clearly better,14,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|gain|percent above 0.02,MATCH
+Table 5,"dunnhumby, RGMT",Clearly worse,0.4,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|gain|percent below -0.02,MATCH
+Table 5,"Online Retail II, Silhouette-only gate",Transfers used,81,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=silhouette|acc|percent above 0.5,MATCH
+Table 5,"Online Retail II, Silhouette-only gate",Clearly better,60,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=silhouette|gain|percent above 0.02,MATCH
+Table 5,"Online Retail II, Silhouette-only gate",Clearly worse,8.7,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=silhouette|gain|percent below -0.02,MATCH
+Table 5,"Online Retail II, RGMT",Transfers used,1,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|acc|percent above 0.5,MATCH
+Table 5,"Online Retail II, RGMT",Clearly worse,0,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|gain|percent below -0.02,MATCH
+Table 5,"Moon Lashes, Silhouette-only gate",Transfers used,71,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=silhouette|acceptance|percent,MATCH
+Table 5,"Moon Lashes, Silhouette-only gate",Clearly better,47,,NO SOURCE
+Table 5,"Moon Lashes, Silhouette-only gate",Clearly worse,7.8,,NO SOURCE
+Table 5,"Moon Lashes, RGMT",Transfers used,39,csv:../docs/results/submission_checks/common_case_summary.csv|dataset=M;policy=rgmt|acceptance|percent,MATCH
+Table 5,"Moon Lashes, RGMT",Clearly better,29,,NO SOURCE
+Table 5,"Moon Lashes, RGMT",Clearly worse,2.2,,NO SOURCE
+Table 6,Quantium,"Revisit skill, local",-0.020,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|lbrier|mean,MATCH
+Table 6,Quantium,"Revisit skill, RGMT",-0.019,sum:csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|lbrier|mean plus csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|brier|mean,MATCH
+Table 6,Quantium,Revisit skill change,+0.001,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|brier|mean,MATCH
+Table 6,Quantium,Wilcoxon p,0.42,csv:table6_revisit_tests.csv|dataset=Q|wilcoxon_p,MATCH
+Table 6,Quantium,Spend skill change,+0.001,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|spend|mean,DIFFERENT
+Table 6,Quantium,"Largest share, local",0.450,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|lshare|mean,MATCH
+Table 6,Quantium,"Largest share, RGMT",0.478,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|share|mean,MATCH
+Table 6,Quantium,"Davies-Bouldin, local",0.822,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|ldbi|mean,MATCH
+Table 6,Quantium,"Davies-Bouldin, RGMT",0.772,csv:../docs/results/public_benchmark_cases.csv|ds=Q;policy=rgmt|dbi|mean,MATCH
+Table 6,dunnhumby,"Revisit skill, local",0.148,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|lbrier|mean,MATCH
+Table 6,dunnhumby,"Revisit skill, RGMT",0.152,sum:csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|lbrier|mean plus csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|brier|mean,MATCH
+Table 6,dunnhumby,Revisit skill change,+0.003,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|brier|mean,MATCH
+Table 6,dunnhumby,Wilcoxon p,0.048,csv:table6_revisit_tests.csv|dataset=D|wilcoxon_p,MATCH
+Table 6,dunnhumby,Spend skill change,0.000,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|spend|mean,MATCH
+Table 6,dunnhumby,"Largest share, local",0.430,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|lshare|mean,MATCH
+Table 6,dunnhumby,"Largest share, RGMT",0.446,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|share|mean,MATCH
+Table 6,dunnhumby,"Davies-Bouldin, local",1.288,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|ldbi|mean,MATCH
+Table 6,dunnhumby,"Davies-Bouldin, RGMT",1.227,csv:../docs/results/public_benchmark_cases.csv|ds=D;policy=rgmt|dbi|mean,MATCH
+Table 6,Online Retail II,"Revisit skill, local",-0.033,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|lbrier|mean,MATCH
+Table 6,Online Retail II,"Revisit skill, RGMT",-0.033,sum:csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|lbrier|mean plus csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|brier|mean,MATCH
+Table 6,Online Retail II,Revisit skill change,0.000,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|brier|mean,MATCH
+Table 6,Online Retail II,Spend skill change,0.000,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|spend|mean,MATCH
+Table 6,Online Retail II,"Largest share, local",0.488,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|lshare|mean,MATCH
+Table 6,Online Retail II,"Largest share, RGMT",0.490,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|share|mean,MATCH
+Table 6,Online Retail II,"Davies-Bouldin, local",1.090,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|ldbi|mean,MATCH
+Table 6,Online Retail II,"Davies-Bouldin, RGMT",1.090,csv:../docs/results/public_benchmark_cases.csv|ds=O;policy=rgmt|dbi|mean,MATCH
+Table 6,Moon Lashes,"Revisit skill, local",0.060,,NO SOURCE
+Table 6,Moon Lashes,"Revisit skill, RGMT",0.068,,NO SOURCE
+Table 6,Moon Lashes,Revisit skill change,+0.008,,NO SOURCE
+Table 6,Moon Lashes,Wilcoxon p,0.006,,NO SOURCE
+Table 6,Moon Lashes,Spend skill change,+0.003,,NO SOURCE
+Table 6,Moon Lashes,"Largest share, local",0.496,,NO SOURCE
+Table 6,Moon Lashes,"Largest share, RGMT",0.507,,NO SOURCE
+Table 6,Moon Lashes,"Davies-Bouldin, local",1.007,,NO SOURCE
+Table 6,Moon Lashes,"Davies-Bouldin, RGMT",0.967,,NO SOURCE
+Table 7,"Quantium, cutoff 190 only",Gain,0.039,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 190 only;policy=rgmt|gain,MATCH
+Table 7,"Quantium, cutoff 190 only",CI low,0.016,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 190 only;policy=rgmt|ci_low,MATCH
+Table 7,"Quantium, cutoff 190 only",CI high,0.066,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 190 only;policy=rgmt|ci_high,DIFFERENT
+Table 7,"Quantium, cutoff 225 only",Gain,0.012,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 225 only;policy=rgmt|gain,MATCH
+Table 7,"Quantium, cutoff 225 only",CI low,0.006,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 225 only;policy=rgmt|ci_low,MATCH
+Table 7,"Quantium, cutoff 225 only",CI high,0.020,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=Q;check=cutoff 225 only;policy=rgmt|ci_high,MATCH
+Table 7,"dunnhumby, cutoff 420 only",Gain,0.014,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 420 only;policy=rgmt|gain,MATCH
+Table 7,"dunnhumby, cutoff 420 only",CI low,0.006,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 420 only;policy=rgmt|ci_low,MATCH
+Table 7,"dunnhumby, cutoff 420 only",CI high,0.024,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 420 only;policy=rgmt|ci_high,MATCH
+Table 7,"dunnhumby, cutoff 570 only",Gain,0.016,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 570 only;policy=rgmt|gain,MATCH
+Table 7,"dunnhumby, cutoff 570 only",CI low,0.005,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 570 only;policy=rgmt|ci_low,MATCH
+Table 7,"dunnhumby, cutoff 570 only",CI high,0.030,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=D;check=cutoff 570 only;policy=rgmt|ci_high,MATCH
+Table 7,"Moon Lashes, moving-block bootstrap L=3",Gain,0.016,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=moving-block bootstrap L=3;policy=rgmt|gain,MATCH
+Table 7,"Moon Lashes, moving-block bootstrap L=3",CI low,0.010,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=moving-block bootstrap L=3;policy=rgmt|ci_low,MATCH
+Table 7,"Moon Lashes, moving-block bootstrap L=3",CI high,0.026,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=moving-block bootstrap L=3;policy=rgmt|ci_high,MATCH
+Table 7,"Moon Lashes, cutoffs 90 days apart",Gain,0.014,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=cutoffs 90 days apart;policy=rgmt|gain,MATCH
+Table 7,"Moon Lashes, cutoffs 90 days apart",CI low,-0.001,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=cutoffs 90 days apart;policy=rgmt|ci_low,MATCH
+Table 7,"Moon Lashes, cutoffs 90 days apart",CI high,0.031,csv:../docs/results/submission_checks/temporal_dependence.csv|dataset=M;check=cutoffs 90 days apart;policy=rgmt|ci_high,MATCH
+Table 7,"Moon Lashes, without status New",Gain,0.015,csv:../docs/results/submission_checks/moon_strict/common_case_summary.csv|policy=rgmt|gain,MATCH
+Table 7,"Moon Lashes, without status New",CI low,0.007,csv:../docs/results/submission_checks/moon_strict/common_case_summary.csv|policy=rgmt|ci_low,MATCH
+Table 7,"Moon Lashes, without status New",CI high,0.023,csv:../docs/results/submission_checks/moon_strict/common_case_summary.csv|policy=rgmt|ci_high,MATCH
+Table 7,"Moon Lashes, revisit skill without status New",Change,+0.003,,NO SOURCE
+Table 7,"Moon Lashes, revisit skill without status New",p,0.38,,NO SOURCE
+Table 8,"Quantium, Silhouette-only gate","Gain, run 1",0.0472,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=1|gain,MATCH
+Table 8,"Quantium, Silhouette-only gate","Gain, run 2",0.0472,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=2|gain,MATCH
+Table 8,"Quantium, Silhouette-only gate","Accepted (%), run 1",78.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=1|acceptance|percent,MATCH
+Table 8,"Quantium, Silhouette-only gate","Accepted (%), run 2",78.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=2|acceptance|percent,MATCH
+Table 8,"Quantium, Silhouette-only gate","Material harm (%), run 1",4.6,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=1|material|percent,MATCH
+Table 8,"Quantium, Silhouette-only gate","Material harm (%), run 2",4.6,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=2|material|percent,MATCH
+Table 8,"Quantium, Silhouette-only gate","Worst loss, run 1",0.0420,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=1|worst|negative,MATCH
+Table 8,"Quantium, Silhouette-only gate","Worst loss, run 2",0.0420,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=silhouette;replica=2|worst|negative,MATCH
+Table 8,"Quantium, Full warm-start + gate","Gain, run 1",0.0362,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=1|gain,MATCH
+Table 8,"Quantium, Full warm-start + gate","Gain, run 2",0.0362,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=2|gain,MATCH
+Table 8,"Quantium, Full warm-start + gate","Accepted (%), run 1",39.3,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=1|acceptance|percent,MATCH
+Table 8,"Quantium, Full warm-start + gate","Accepted (%), run 2",39.3,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=2|acceptance|percent,MATCH
+Table 8,"Quantium, Full warm-start + gate","Material harm (%), run 1",1.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=1|material|percent,MATCH
+Table 8,"Quantium, Full warm-start + gate","Material harm (%), run 2",1.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=2|material|percent,MATCH
+Table 8,"Quantium, Full warm-start + gate","Worst loss, run 1",0.0402,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=1|worst|negative,MATCH
+Table 8,"Quantium, Full warm-start + gate","Worst loss, run 2",0.0402,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=reference;replica=2|worst|negative,MATCH
+Table 8,"Quantium, RGMT","Gain, run 1",0.0262,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=1|gain,MATCH
+Table 8,"Quantium, RGMT","Gain, run 2",0.0275,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=2|gain,MATCH
+Table 8,"Quantium, RGMT","Accepted (%), run 1",27.4,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=1|acceptance|percent,MATCH
+Table 8,"Quantium, RGMT","Accepted (%), run 2",28.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=2|acceptance|percent,MATCH
+Table 8,"Quantium, RGMT","Material harm (%), run 1",1.4,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=1|material|percent,MATCH
+Table 8,"Quantium, RGMT","Material harm (%), run 2",1.4,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=2|material|percent,MATCH
+Table 8,"Quantium, RGMT","Worst loss, run 1",0.0277,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=1|worst|negative,MATCH
+Table 8,"Quantium, RGMT","Worst loss, run 2",0.0277,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=Q;policy=rgmt;replica=2|worst|negative,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Gain, run 1",0.0493,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=1|gain,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Gain, run 2",0.0493,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=2|gain,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Accepted (%), run 1",81.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=1|acceptance|percent,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Accepted (%), run 2",81.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=2|acceptance|percent,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Material harm (%), run 1",9.3,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=1|material|percent,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Material harm (%), run 2",9.3,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=2|material|percent,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Worst loss, run 1",0.1514,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=1|worst|negative,MATCH
+Table 8,"dunnhumby, Silhouette-only gate","Worst loss, run 2",0.1514,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=silhouette;replica=2|worst|negative,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Gain, run 1",0.0155,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=1|gain,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Gain, run 2",0.0155,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=2|gain,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Accepted (%), run 1",21.8,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=1|acceptance|percent,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Accepted (%), run 2",21.8,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=2|acceptance|percent,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Material harm (%), run 1",5.5,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=1|material|percent,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Material harm (%), run 2",5.5,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=2|material|percent,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Worst loss, run 1",0.1514,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=1|worst|negative,MATCH
+Table 8,"dunnhumby, Full warm-start + gate","Worst loss, run 2",0.1514,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=reference;replica=2|worst|negative,MATCH
+Table 8,"dunnhumby, RGMT","Gain, run 1",0.0149,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=1|gain,MATCH
+Table 8,"dunnhumby, RGMT","Gain, run 2",0.0149,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=2|gain,MATCH
+Table 8,"dunnhumby, RGMT","Accepted (%), run 1",17.9,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=1|acceptance|percent,MATCH
+Table 8,"dunnhumby, RGMT","Accepted (%), run 2",17.9,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=2|acceptance|percent,MATCH
+Table 8,"dunnhumby, RGMT","Material harm (%), run 1",2.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=1|material|percent,MATCH
+Table 8,"dunnhumby, RGMT","Material harm (%), run 2",2.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=2|material|percent,MATCH
+Table 8,"dunnhumby, RGMT","Worst loss, run 1",0.0216,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=1|worst|negative,MATCH
+Table 8,"dunnhumby, RGMT","Worst loss, run 2",0.0216,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=D;policy=rgmt;replica=2|worst|negative,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Gain, run 1",0.0985,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=1|gain,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Gain, run 2",0.0993,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=2|gain,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Accepted (%), run 1",80.2,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=1|acceptance|percent,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Accepted (%), run 2",81.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=2|acceptance|percent,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Material harm (%), run 1",10.9,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=1|material|percent,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Material harm (%), run 2",10.8,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=2|material|percent,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Worst loss, run 1",0.1547,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=1|worst|negative,MATCH
+Table 8,"Online Retail II, Silhouette-only gate","Worst loss, run 2",0.1547,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=silhouette;replica=2|worst|negative,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Gain, run 1",0.0064,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=1|gain,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Gain, run 2",0.0064,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=2|gain,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Accepted (%), run 1",2.4,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=1|acceptance|percent,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Accepted (%), run 2",2.4,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=2|acceptance|percent,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Material harm (%), run 1",0.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=1|material|percent,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Material harm (%), run 2",0.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=2|material|percent,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Worst loss, run 1",0.0000,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=1|worst|negative,MATCH
+Table 8,"Online Retail II, Full warm-start + gate","Worst loss, run 2",0.0000,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=reference;replica=2|worst|negative,MATCH
+Table 8,"Online Retail II, RGMT","Gain, run 1",0.0004,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=1|gain,MATCH
+Table 8,"Online Retail II, RGMT","Gain, run 2",0.0004,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=2|gain,MATCH
+Table 8,"Online Retail II, RGMT","Accepted (%), run 1",0.8,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=1|acceptance|percent,MATCH
+Table 8,"Online Retail II, RGMT","Accepted (%), run 2",0.8,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=2|acceptance|percent,MATCH
+Table 8,"Online Retail II, RGMT","Material harm (%), run 1",0.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=1|material|percent,MATCH
+Table 8,"Online Retail II, RGMT","Material harm (%), run 2",0.0,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=2|material|percent,MATCH
+Table 8,"Online Retail II, RGMT","Worst loss, run 1",0.0000,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=1|worst|negative,MATCH
+Table 8,"Online Retail II, RGMT","Worst loss, run 2",0.0000,csv:../docs/results/retraining/summary/replica_summary.csv|dataset=O;policy=rgmt;replica=2|worst|negative,MATCH
+Table A1,"Local, earlier",30 days,0.522,,NO SOURCE
+Table A1,"Local, earlier",60 days,0.437,,NO SOURCE
+Table A1,"Local, earlier",90 days,0.379,,NO SOURCE
+Table A1,"Fixed K=3, earlier",30 days,0.506,,NO SOURCE
+Table A1,"Fixed K=3, earlier",60 days,0.452,,NO SOURCE
+Table A1,"Fixed K=3, earlier",90 days,0.229,,NO SOURCE
+Table A1,"Local, aligned",30 days,0.468,,NO SOURCE
+Table A1,"Local, aligned",60 days,0.439,,NO SOURCE
+Table A1,"Local, aligned",90 days,0.427,,NO SOURCE
+Table A1,"Fixed K=3, aligned",30 days,0.453,,NO SOURCE
+Table A1,"Fixed K=3, aligned",60 days,0.428,,NO SOURCE
+Table A1,"Fixed K=3, aligned",90 days,0.433,,NO SOURCE
+Table A2,Training-only ranking,Quantium,+0.031,,NO SOURCE
+Table A2,Training-only ranking,Quantium harm (%),14,,NO SOURCE
+Table A2,Training-only ranking,dunnhumby,+0.020,,NO SOURCE
+Table A2,Training-only ranking,dunnhumby harm (%),27,,NO SOURCE
+Table A2,Random donor,Quantium,+0.027,,NO SOURCE
+Table A2,Random donor,Quantium harm (%),15,,NO SOURCE
+Table A2,Random donor,dunnhumby,+0.015,,NO SOURCE
+Table A2,Random donor,dunnhumby harm (%),31,,NO SOURCE
+Table A2,Best validation donor,Quantium,+0.044,,NO SOURCE
+Table A2,Best validation donor,Quantium harm (%),14,,NO SOURCE
+Table A2,Best validation donor,dunnhumby,+0.021,,NO SOURCE
+Table A2,Best validation donor,dunnhumby harm (%),30,,NO SOURCE
+Table A2,Oracle donor,Quantium,+0.054,,NO SOURCE
+Table A2,Oracle donor,Quantium harm (%),0,,NO SOURCE
+Table A2,Oracle donor,dunnhumby,+0.045,,NO SOURCE
+Table A2,Oracle donor,dunnhumby harm (%),0,,NO SOURCE
+Table A3,Silhouette only,Quantium,+0.044,,NO SOURCE
+Table A3,Silhouette only,Quantium harm (%),6.3,,NO SOURCE
+Table A3,Silhouette only,dunnhumby,+0.021,,NO SOURCE
+Table A3,Silhouette only,dunnhumby harm (%),16.3,,NO SOURCE
+Table A3,Stable halves,Quantium,+0.033,,NO SOURCE
+Table A3,Stable halves,Quantium harm (%),3.6,,NO SOURCE
+Table A3,Stable halves,dunnhumby,+0.015,,NO SOURCE
+Table A3,Stable halves,dunnhumby harm (%),16.8,,NO SOURCE
+Table A3,Bootstrap,Quantium,+0.042,,NO SOURCE
+Table A3,Bootstrap,Quantium harm (%),4.2,,NO SOURCE
+Table A3,Bootstrap,dunnhumby,+0.019,,NO SOURCE
+Table A3,Bootstrap,dunnhumby harm (%),13.5,,NO SOURCE
+Table A3,Folds,Quantium,+0.036,,NO SOURCE
+Table A3,Folds,Quantium harm (%),6.6,,NO SOURCE
+Table A3,Folds,dunnhumby,+0.012,,NO SOURCE
+Table A3,Folds,dunnhumby harm (%),11.0,,NO SOURCE
+Table A3,Seed consensus,Quantium,+0.018,,NO SOURCE
+Table A3,Seed consensus,Quantium harm (%),4.2,,NO SOURCE
+Table A3,Seed consensus,dunnhumby,+0.010,,NO SOURCE
+Table A3,Seed consensus,dunnhumby harm (%),20.8,,NO SOURCE
+Table A3,Stable + bootstrap,Quantium,+0.032,,NO SOURCE
+Table A3,Stable + bootstrap,Quantium harm (%),1.0,,NO SOURCE
+Table A3,Stable + bootstrap,dunnhumby,+0.014,,NO SOURCE
+Table A3,Stable + bootstrap,dunnhumby harm (%),15.0,,NO SOURCE
+Table A3,Folds + bootstrap,Quantium,+0.036,,NO SOURCE
+Table A3,Folds + bootstrap,Quantium harm (%),6.9,,NO SOURCE
+Table A3,Folds + bootstrap,dunnhumby,+0.011,,NO SOURCE
+Table A3,Folds + bootstrap,dunnhumby harm (%),9.4,,NO SOURCE
+Table A3,Seed consensus + stable,Quantium,+0.011,,NO SOURCE
+Table A3,Seed consensus + stable,Quantium harm (%),4.8,,NO SOURCE
+Table A3,Seed consensus + stable,dunnhumby,+0.008,,NO SOURCE
+Table A3,Seed consensus + stable,dunnhumby harm (%),18.6,,NO SOURCE
+Table A4,"Original, full warm-start",Quantium,0.480,,NO SOURCE
+Table A4,"Original, full warm-start",Quantium harm (%),6.9,,NO SOURCE
+Table A4,"Original, full warm-start",dunnhumby,0.270,,NO SOURCE
+Table A4,"Original, full warm-start",dunnhumby harm (%),9.4,,NO SOURCE
+Table A4,"Original, half-weight blend",Quantium,0.470,,NO SOURCE
+Table A4,"Original, half-weight blend",Quantium harm (%),6.3,,NO SOURCE
+Table A4,"Original, half-weight blend",dunnhumby,0.272,,NO SOURCE
+Table A4,"Original, half-weight blend",dunnhumby harm (%),9.2,,NO SOURCE
+Table A4,"Original, first layer only",Quantium,0.487,,NO SOURCE
+Table A4,"Original, first layer only",Quantium harm (%),4.6,,NO SOURCE
+Table A4,"Original, first layer only",dunnhumby,0.262,,NO SOURCE
+Table A4,"Original, first layer only",dunnhumby harm (%),15.2,,NO SOURCE
+Table A4,"Aligned, full warm-start",Quantium,0.497,,NO SOURCE
+Table A4,"Aligned, full warm-start",Quantium harm (%),7.4,,NO SOURCE
+Table A4,"Aligned, full warm-start",dunnhumby,0.271,,NO SOURCE
+Table A4,"Aligned, full warm-start",dunnhumby harm (%),11.4,,NO SOURCE
+Table A4,"Aligned, half-weight blend",Quantium,0.489,,NO SOURCE
+Table A4,"Aligned, half-weight blend",Quantium harm (%),4.5,,NO SOURCE
+Table A4,"Aligned, half-weight blend",dunnhumby,0.272,,NO SOURCE
+Table A4,"Aligned, half-weight blend",dunnhumby harm (%),6.6,,NO SOURCE
+Table A4,"Aligned, first layer only",Quantium,0.492,,NO SOURCE
+Table A4,"Aligned, first layer only",Quantium harm (%),5.3,,NO SOURCE
+Table A4,"Aligned, first layer only",dunnhumby,0.263,,NO SOURCE
+Table A4,"Aligned, first layer only",dunnhumby harm (%),18.8,,NO SOURCE
+Table A4,"Aligned, all candidates",Quantium,0.508,,NO SOURCE
+Table A4,"Aligned, all candidates",Quantium harm (%),5.3,,NO SOURCE
+Table A4,"Aligned, all candidates",dunnhumby,0.276,,NO SOURCE
+Table A4,"Aligned, all candidates",dunnhumby harm (%),13.5,,NO SOURCE
