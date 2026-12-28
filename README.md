@@ -61,6 +61,19 @@ Analysis scripts:
 - `results/retraining` and `RESULTS_RETRAINING.md`: the two additional full retraining runs.
 - `results/submission_checks`: the robustness checks reported in Section 6.5 of the paper.
 - The full four-dataset case-level table is retained privately.
+
+### Check fresh runs and use a shared local controller
+
+The paper's primary table uses the frozen candidate scores. With the original data available, `scripts/reproduce_paper.sh` trains new candidates and requires at least one valid dataset input. Compare two retraining runs with `scripts/verify_three_benchmarks.py`. This check records candidate- and policy-level differences and returns a nonzero exit status when replicas differ. The two reported benchmark replicas differ at individual cases even when datasets, seeds and the recorded software environment match.
+
+The primary comparison also changes the local controller between the full warm-start reference and the partial transfer policy. Use the optional `--matched-controller` analysis with a reference run and an aligned RGMT run to isolate this part of the comparison. Both candidate families are drawn from the same aligned run and use the same local fallback, donor set, target training steps and validation gate. The analysis writes per-case results to `*_matched_controller_cases.csv`.
+
+```bash
+python scripts/analyze_submission_checks.py --out results/matched-check \
+  --set O:results/ori-reference:results/ori-rgmt:cutoff --matched-controller
+```
+
+Use relative candidate directories that contain `candidate_trials.csv`. The matched-controller analysis is an additional comparison and has its own output files.
 - Aggregate results are provided in the result summaries. For the manuscript use `docs/results/submission_checks/common_case_summary.csv` and `docs/SUBMISSION_SYNC.md`. The latter documents the historical Online Retail II discrepancy and its adjudication by replaying the original trained candidates. Run `python scripts/audit_public_release.py` to verify the common-case decision table and statistics. This does not retrain models. The historical case archive is preserved without overwriting values.
 
 ## Scope and limitations
