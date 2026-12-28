@@ -52,6 +52,35 @@ def cases(ref:pd.DataFrame,sel:pd.DataFrame)->pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def matched_controller_cases(aligned: pd.DataFrame, common: pd.DataFrame) -> pd.DataFrame:
+    """Isolate full versus partial transfer with one aligned local controller."""
+    inputs = aligned.merge(common[KEY].drop_duplicates(), on=KEY, validate="many_to_one")
+    rows = []
+    for key, group in inputs.groupby(KEY):
+        local = group[group.method == "local_dqn"]
+        warm = group[group.method.str.endswith("_warmstart")]
+        blend = group[group.method.str.endswith("_blend50")]
+        warm_sources = warm.method.str.removesuffix("_warmstart")
+        blend_sources = blend.method.str.removesuffix("_blend50")
+        if (len(local) != 1 or warm.empty or warm_sources.duplicated().any()
+                or blend_sources.duplicated().any() or set(warm_sources) != set(blend_sources)):
+            raise ValueError(f"Matched donor candidates are incomplete at {key}")
+        eligible = pd.concat([local, warm, blend])
+        steps = eligible.target_gradient_steps
+        if steps.isna().any() or steps.nunique() != 1:
+            raise ValueError(f"Target training budgets differ at {key}")
+        local_score = local.iloc[0].test_silhouette
+        full = robust(eligible, "_warmstart")
+        partial = robust(eligible, "_blend50")
+        rows.append(dict(zip(KEY, key), local=local_score,
+                         full_method=full.method, partial_method=partial.method,
+                         full_score=full.test_silhouette, partial_score=partial.test_silhouette,
+                         partial_minus_full=partial.test_silhouette-full.test_silhouette))
+    if len(rows) != len(common[KEY].drop_duplicates()):
+        raise ValueError("Aligned candidate data do not cover all common cases")
+    return pd.DataFrame(rows)
+
+
 def unit_boot(x,unit,col,rng,n=5000):
     agg=x.groupby(unit)[col].agg(["sum","count"]).to_numpy()
     b=agg[rng.integers(len(agg),size=(n,len(agg)))]
@@ -87,13 +116,22 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--set",action="append",required=True)
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--matched-controller", action="store_true",
+                    help="Also compare full and partial transfer using one aligned local model")
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     pd.set_option("display.width",220)
     common_rows,paired_rows,temporal_rows=[],[],[]
     for spec in a.set:
         ds,ref,sel,unit=spec.split(":")
-        d=cases(pd.read_csv(Path(ref)/"candidate_trials.csv"),pd.read_csv(Path(sel)/"candidate_trials.csv"))
+        aligned = pd.read_csv(Path(sel)/"candidate_trials.csv")
+        d=cases(pd.read_csv(Path(ref)/"candidate_trials.csv"),aligned)
         d.to_csv(a.out/f"{ds}_common_cases.csv",index=False)
+        if a.matched_controller:
+            matched = matched_controller_cases(aligned, d)
+            matched.to_csv(a.out / f"{ds}_matched_controller_cases.csv", index=False)
+            gap = matched.partial_minus_full
+            print(f"{ds} same controller: {len(matched)} cases, "
+                  f"mean partial minus full Silhouette {gap.mean():+.6f}")
         s=summarize(d,unit).assign(dataset=ds);common_rows.append(s)
         # paired deployed RGMT - reference
         w=d.pivot_table(index=KEY,columns="policy",values="deployed").reset_index()

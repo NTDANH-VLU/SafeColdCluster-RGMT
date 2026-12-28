@@ -12,7 +12,8 @@ out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 counts={"Q":252,"D":252,"O":126}
 archive=pd.read_csv(ROOT/"docs/results/public_benchmark_cases.csv")
 old_o=pd.read_csv(ROOT/"docs/results/submission_checks/O_common_cases.csv")
-report={"passed":False,"datasets":{},"absolute_tolerance":1e-8,"historical_values_not_required":True}
+tolerance=1e-8
+report={"passed":False,"datasets":{},"absolute_tolerance":tolerance,"historical_values_not_required":True,"table_replica":1}
 all_s=[];all_p=[];all_t=[];all_secondary=[];all_outcomes=[];all_delta=[]
 
 def sorted_csv(p,k):
@@ -23,8 +24,13 @@ def sorted_csv(p,k):
 def hashes(p):
     return [l.split()[0] for l in (p/"input-sha256.txt").read_text().splitlines()]
 
-def check_equal(a,b):
-    pd.testing.assert_frame_equal(a,b,check_exact=False,atol=1e-8,rtol=0)
+def compare_frames(first,second):
+    result={"match":True,"rows_replica_1":len(first),"rows_replica_2":len(second)}
+    try:
+        pd.testing.assert_frame_equal(first,second,check_exact=False,atol=tolerance,rtol=0)
+    except AssertionError as error:
+        result.update(match=False,details=str(error))
+    return result
 
 for ds,n in counts.items():
     paths={(v,i):base/f"benchmark-{ds}-{v}-{i}" for v in ("reference","rgmt") for i in (1,2)}
@@ -33,15 +39,18 @@ for ds,n in counts.items():
     assert all(x==h[0] for x in h), (ds,"input hashes")
     assert all(x==e[0] for x in e), (ds,"environment")
     candidates={}
+    comparisons={}
     for v in ("reference","rgmt"):
         a,b=paths[v,1],paths[v,2]
+        comparisons[v]={}
         for filename,keys in (("candidate_trials.csv",KEY+["method"]),("policy_by_case_seed.csv",KEY+["policy"])):
             x,y=[sorted_csv(p/filename,keys) for p in (a,b)]
-            check_equal(x,y)
+            comparisons[v][filename]=compare_frames(x,y)
             if filename=="candidate_trials.csv": candidates[v]=x
         m1,m2=[json.loads((p/"manifest.json").read_text()) for p in (a,b)]
         for m in (m1,m2): m.pop("elapsed_seconds",None)
-        assert m1==m2,(ds,v,"manifest")
+        differing_fields=sorted(k for k in m1.keys()|m2.keys() if m1.get(k)!=m2.get(k) or (k in m1)!=(k in m2))
+        comparisons[v]["manifest.json"]={"match":not differing_fields,"differing_fields":differing_fields}
         assert m1["completed_target_history_seed_cases"]==len(candidates[v][KEY].drop_duplicates())
         expected=126 if ds=="O" and v=="reference" else 132 if ds=="O" else 252
         assert m1["completed_target_history_seed_cases"]==expected,(ds,v,"completion")
@@ -55,7 +64,16 @@ for ds,n in counts.items():
     assert (merged["_merge"]=="both").all(),(ds,"historical case keys")
     merged["gain_delta"]=merged.gain_new-merged.gain_old
     merged["dataset"]=ds;all_delta.append(merged)
-    report["datasets"][ds]={"common_cases":n,"candidate_rows_reference":len(ref),"candidate_rows_rgmt":len(sel),"acceptance_differences_vs_archive":int((merged.accepted_new!=merged.accepted_old).sum()),"max_abs_gain_difference_vs_archive":float(merged.gain_delta.abs().max()),"replicas_match":True}
+    replicas_match=all(check["match"] for variant in comparisons.values() for check in variant.values())
+    report["datasets"][ds]={
+        "common_cases":n,
+        "candidate_rows_reference":len(ref),
+        "candidate_rows_rgmt":len(sel),
+        "acceptance_differences_vs_archive":int((merged.accepted_new!=merged.accepted_old).sum()),
+        "max_abs_gain_difference_vs_archive":float(merged.gain_delta.abs().max()),
+        "replicas_match":replicas_match,
+        "comparisons":comparisons,
+    }
     d.assign(dataset=ds).to_csv(out/f"{ds}_common_cases.csv",index=False)
     unit="cutoff" if ds=="O" else "target"
     all_s.append(summarize(d,unit).assign(dataset=ds))
@@ -103,7 +121,9 @@ pd.DataFrame(all_t).to_csv(out/"temporal_dependence.csv",index=False)
 pd.DataFrame(all_secondary).to_csv(out/"secondary_outcomes.csv",index=False)
 pd.DataFrame(all_outcomes).to_csv(out/"outcomes_per_100_source_counts.csv",index=False)
 pd.concat(all_delta).to_csv(out/"historical_differences.csv",index=False)
-report["passed"]=True
+report["passed"]=all(dataset["replicas_match"] for dataset in report["datasets"].values())
 (out/"verification.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
 print(pd.concat(all_s).to_string(index=False))
+if not report["passed"]:
+    raise SystemExit("Independent replicas differ. See verification.json for per-dataset comparison details.")
